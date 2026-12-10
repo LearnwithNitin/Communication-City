@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* GoatCounter event helper */function gcEvent(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Communication City · LearnwithNitin</title>
@@ -904,7 +906,7 @@ function testIntro(set){setNav("");const fin=set==="B";
   ${fin&&doneAt(st.level)<MODS.length?`<p class="small" style="background:var(--orgS);padding:10px 14px;border-radius:12px">You have finished ${doneAt(st.level)} of ${MODS.length} places at the ${LV[st.level]} level. For the best result, finish them first.</p>`:""}
   <div class="row"><button class="btn org" type="button" id="go">Start →</button><button class="btn alt" type="button" id="bk">Back</button></div></div>`;
  app.querySelector("#bk").onclick=home;
- app.querySelector("#go").onclick=()=>runItems(TESTS[set],{head:`<p class="muted small" style="margin:0 0 6px;font-weight:800">${fin?"FINAL TEST":"STARTING TEST"}</p>`},res=>{
+ app.querySelector("#go").onclick=()=>gcEvent('communication-city-test-started','Communication City test started')||runItems(TESTS[set],{head:`<p class="muted small" style="margin:0 0 6px;font-weight:800">${fin?"FINAL TEST":"STARTING TEST"}</p>`},res=>{gcEvent('communication-city-test-completed','Communication City test completed');
   const p=skillScores(res),lv=levelOf(overall(p));
   if(fin){st.fin=p;st.end=lv;if(lv>st.level)st.level=lv}else{st.base=p;st.start=lv;st.level=lv}
   save();fin?report(true):placed()});
@@ -973,7 +975,7 @@ function module(id){setNav("map");
   app.querySelector("#all").onclick=()=>speak(c.dlg.map(d=>d[1]).join(" ... "));
   app.querySelector("#nx").onclick=practise;window.scrollTo(0,0)};
  const sc={};
- const practise=()=>runItems(c.pr,{head:head(2),track:1},r=>{sc.pr=avg(r.map(x=>x.s));speakIntro()});
+ const practise=()=>gcEvent('communication-city-module-started','Communication City module started')||runItems(c.pr,{head:head(2),track:1},r=>{sc.pr=avg(r.map(x=>x.s));speakIntro()});
  const who=c.dlg.find(d=>d[0]!=="You")[0];
  const speakIntro=()=>{app.innerHTML=`<div class="card">${head(3)}<h2>Your turn to speak</h2>
   <p>Now you are in the conversation. Listen to what the person says, then tap 🎤 and answer in English.</p>
@@ -982,7 +984,7 @@ function module(id){setNav("map");
   <button class="btn" type="button" id="nx">Start the role-play →</button></div>`;
   app.querySelector("#nx").onclick=()=>runItems(c.rp,{head:head(3),who,retry:1},r=>{sc.sp=avg(r.map(x=>x.s));write()})};
  const write=()=>runItems([c.wr],{head:head(4),retry:1},r=>{sc.wr=r[0].s;check()});
- const check=()=>runItems(c.ck,{head:head(5),track:1},r=>{
+ const check=()=>runItems(c.ck,{head:head(5),track:1},r=>{gcEvent('communication-city-module-completed','Communication City module completed');
   const got=r.reduce((a,x)=>a+x.s,0),n=c.ck.length,ok=got/n>=.6;
   const pct=Math.round(100*(sc.pr*.2+sc.sp*.25+sc.wr*.15+got/n*.4));
   if(!st.mods[id])st.mods[id]={};const prev=st.mods[id][lv]||{};
@@ -1124,5 +1126,7 @@ home();
 
 }
 </script>
+<script data-goatcounter="https://learnwithnitin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
