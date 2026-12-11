@@ -21,7 +21,7 @@ Students take a placement test, practise real-life conversations in six everyday
 - **My mistakes:** wrong answers are saved for review until the student gets them right.
 - **Final test and report:** before-and-after scores for each skill, the new level, a result code for the teacher, and a **certificate** students can save and share on WhatsApp.
 - **Teacher dashboard:** a demo class with sample data, plus a "My class" view. Teachers paste in students' result codes to see levels, skills, places and each student's progress.
-- **Safe for children:** no sign-up, no ads and no data collected. Progress is saved only in the student's own browser.
+- **Safe for children:** no sign-up, no ads and no personal data collected; visits are counted anonymously. Progress is saved only in the student's own browser.
 
 ---
 
