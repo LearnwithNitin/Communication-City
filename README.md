@@ -4,14 +4,14 @@
 
 ![Communication City preview](preview.png)
 
-Students take a placement test, practise real-life conversations in six everyday places at their own level, and take a final test to see how much they have improved. Teachers see their whole class's progress on a simple dashboard.
+Students take a placement test, practise real-life conversations in ten everyday places at their own level, and take a final test to see how much they have improved. Teachers see their whole class's progress on a simple dashboard.
 
 ---
 
 ## What's inside the tool
 
 - **Placement test:** 12 questions across listening, reading, writing and speaking. In each skill the questions go from easy to hard, and harder questions count for more. The score sets the student's level: Beginner, Intermediate or Advanced.
-- **6 places × 3 levels:** Railway station, Airport, Market, Asking directions, Restaurant and Phone calls. Each place has 6 steps:
+- **10 places × 3 levels:** School, Making friends, Railway station, Airport, Market, Restaurant, Phone calls, Doctor & pharmacy, Asking directions and Emergencies. Each place has 6 steps:
   1. **Learn:** key phrases with audio, plus record-yourself shadowing
   2. **Listen:** a model conversation
   3. **Practise:** ordering, gap-fill and listening tasks, each with an explanation
@@ -21,7 +21,7 @@ Students take a placement test, practise real-life conversations in six everyday
 - **My mistakes:** wrong answers are saved for review until the student gets them right.
 - **Final test and report:** before-and-after scores for each skill, the new level, a result code for the teacher, and a **certificate** students can save and share on WhatsApp.
 - **Teacher dashboard:** a demo class with sample data, plus a "My class" view. Teachers paste in students' result codes to see levels, skills, places and each student's progress.
-- **Safe for children:** no sign-up, no ads and no personal data collected; visits are counted anonymously. Progress is saved only in the student's own browser.
+- **Safe for children:** no sign-up, no ads and no personal data collected, only anonymous visit counts. Progress is saved only in the student's own browser.
 
 ---
 
@@ -88,7 +88,7 @@ All lesson content is inside `index.html`, in the `<script>` near the bottom:
 | Look for | What it holds |
 |---|---|
 | `TESTS` | The starting test (`A`) and final test (`B`) |
-| `MODS` | The 6 places, each with levels `1`, `2` and `3`: phrases, conversation, practice, role-play and mini-check |
+| `MODS` | The 10 places, each with levels `1`, `2` and `3`: phrases, conversation, practice, role-play and mini-check |
 | `WRITE` | The writing task for each place and level |
 | `EXPL` | The explanation shown after each question |
 
